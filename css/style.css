@@ -230,13 +230,6 @@ h1 {
   background: var(--glace);
 }
 
-.chantier {
-  margin: 0 0 1.45rem;
-  color: var(--glace);
-  font-size: 0.95rem;
-  font-weight: 500;
-}
-
 .intro {
   max-width: 40rem;
 }
