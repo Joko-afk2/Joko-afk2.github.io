@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>L'Œil — Joko</title>
+  <script src="js/theme.js?v=14"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=14">
+  <link rel="stylesheet" href="css/oeil.css?v=14">
+</head>
+<body class="page-oeil">
+  <div class="coin">
+    <span class="langue est-active" lang="fr">fr</span>
+    <a class="langue" href="en/oeil.html" hreflang="en" lang="en">en</a>
+    <button type="button" class="menu-bouton" aria-expanded="false" aria-controls="menu">
+      <span class="sr">Menu</span>
+      <span class="traits" aria-hidden="true"></span>
+    </button>
+  </div>
+
+  <nav id="menu" class="menu" hidden aria-label="Sections">
+    <a href="index.html">Accueil</a>
+    <a href="https://github.com/Joko-afk2">GitHub</a>
+    <a href="projets.html">Projets</a>
+    <a href="papiers.html">Papiers</a>
+    <a href="oeil.html">L'Œil</a>
+    <a href="ressources.html">Bibliothèque de Babel</a>
+    <div class="theme" role="group" aria-label="Affichage">
+      <p class="menu-titre">Affichage</p>
+      <div class="theme-choix">
+        <button type="button" data-mode="jour" aria-pressed="false">Jour</button>
+        <button type="button" data-mode="nuit" aria-pressed="false">Nuit</button>
+        <button type="button" data-mode="appareil" aria-pressed="false">Appareil</button>
+      </div>
+    </div>
+    <div class="theme" role="group" aria-label="Fond">
+      <p class="menu-titre">Fond</p>
+      <button type="button" class="interrupteur est-on" id="scene-switch" aria-pressed="true">
+        <span class="interrupteur-piste" aria-hidden="true"><span class="interrupteur-pouce"></span></span>
+        <span class="interrupteur-texte">On</span>
+      </button>
+    </div>
+    <p class="credit-fond">Fond : <a href="https://reactbits.dev/c/backgrounds/particles">reactbits.dev/c/backgrounds/particles</a></p>
+  </nav>
+
+  <main class="oeil-main">
+    <div class="oeil-cadre">
+      <button type="button" class="oeil-plein" id="plein-ecran" aria-pressed="false">Plein écran</button>
+      <canvas id="oeil" width="960" height="540" aria-label="Œil qui suit la souris"></canvas>
+      <p id="oeil-erreur" class="oeil-erreur" hidden>Ce navigateur ne peut pas afficher l'œil.</p>
+    </div>
+
+    <section class="jauges" aria-labelledby="jauges-titre">
+      <h2 id="jauges-titre">Réglages</h2>
+      <div class="jauges-grille">
+        <label class="jauge jauge-couleur">
+          <span>Couleur</span>
+          <input type="color" id="couleur" value="#ff6f37">
+          <output for="couleur">#ff6f37</output>
+        </label>
+        <label class="jauge jauge-couleur">
+          <span>Fond</span>
+          <input type="color" id="fond" value="#000000">
+          <output for="fond">#000000</output>
+        </label>
+        <label class="jauge">
+          <span>Intensité</span>
+          <input type="range" id="intensite" min="0.4" max="2.4" step="0.01" value="1.5">
+          <output for="intensite">1.5</output>
+        </label>
+        <label class="jauge">
+          <span>Iris</span>
+          <input type="range" id="iris" min="0.08" max="0.55" step="0.01" value="0.25">
+          <output for="iris">0.25</output>
+        </label>
+        <label class="jauge">
+          <span>Lueur</span>
+          <input type="range" id="lueur" min="0" max="1" step="0.01" value="0.35">
+          <output for="lueur">0.35</output>
+        </label>
+        <label class="jauge">
+          <span>Échelle</span>
+          <input type="range" id="echelle" min="0.35" max="1.2" step="0.01" value="0.55">
+          <output for="echelle">0.55</output>
+        </label>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/site.js?v=14"></script>
+  <script src="js/oeil.js?v=14"></script>
+</body>
+</html>

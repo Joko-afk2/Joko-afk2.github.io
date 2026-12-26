@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bibliothèque de Babel — Joko</title>
+  <script src="js/theme.js?v=14"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=14">
+  <style>
+    #particules { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+    .particles-canvas { display: block; width: 100%; height: 100%; }
+    main, .pied-libre { position: relative; z-index: 1; }
+  </style>
+</head>
+<body class="page-ressources">
+  <div id="particules" class="particles-container" aria-hidden="true">
+    <canvas class="particles-canvas"></canvas>
+  </div>
+
+  <div class="coin">
+    <span class="langue est-active" lang="fr">fr</span>
+    <a class="langue" href="en/ressources.html" hreflang="en" lang="en">en</a>
+    <button type="button" class="menu-bouton" aria-expanded="false" aria-controls="menu">
+      <span class="sr">Menu</span>
+      <span class="traits" aria-hidden="true"></span>
+    </button>
+  </div>
+
+  <nav id="menu" class="menu" hidden aria-label="Sections">
+    <a href="index.html">Accueil</a>
+    <a href="https://github.com/Joko-afk2">GitHub</a>
+    <a href="projets.html">Projets</a>
+    <a href="papiers.html">Papiers</a>
+    <a href="oeil.html">L'Œil</a>
+    <a href="ressources.html">Bibliothèque de Babel</a>
+    <div class="theme" role="group" aria-label="Affichage">
+      <p class="menu-titre">Affichage</p>
+      <div class="theme-choix">
+        <button type="button" data-mode="jour" aria-pressed="false">Jour</button>
+        <button type="button" data-mode="nuit" aria-pressed="false">Nuit</button>
+        <button type="button" data-mode="appareil" aria-pressed="false">Appareil</button>
+      </div>
+    </div>
+    <div class="theme" role="group" aria-label="Fond">
+      <p class="menu-titre">Fond</p>
+      <button type="button" class="interrupteur est-on" id="scene-switch" aria-pressed="true">
+        <span class="interrupteur-piste" aria-hidden="true"><span class="interrupteur-pouce"></span></span>
+        <span class="interrupteur-texte">On</span>
+      </button>
+    </div>
+    <p class="credit-fond">Fond : <a href="https://reactbits.dev/c/backgrounds/particles">reactbits.dev/c/backgrounds/particles</a></p>
+  </nav>
+
+  <main class="page-interne">
+    <p class="retour-page"><a href="index.html">Retour</a></p>
+    <h1><a href="https://en.wikipedia.org/wiki/The_Library_of_Babel">Bibliothèque de Babel</a></h1>
+    <span class="filet-titre" aria-hidden="true"></span>
+
+    <div class="ressources-onglets" role="tablist" aria-label="Catégories">
+      <button type="button" data-groupe="maths" aria-pressed="true">Maths</button>
+      <button type="button" data-groupe="info" aria-pressed="false">Info</button>
+      <button type="button" data-groupe="physique" aria-pressed="false">Physique</button>
+      <button type="button" data-groupe="sites" aria-pressed="false">Sites</button>
+    </div>
+
+    <section class="groupe-ressources" id="groupe-maths" data-groupe="maths">
+      <h2>Mathématiques</h2>
+      <div class="tiroir-niveau">
+        <button type="button" class="tiroir-titre" aria-expanded="false" aria-controls="maths-licence"><span>Licence</span></button>
+        <div id="maths-licence" class="tiroir tiroir-ressources" hidden>
+          <ul class="liste-ressources">
+          <li class="ressource">
+            <span class="nom">Analyse — cours de mathématiques, première année</span>
+            <span class="licence">Exo7. Creative Commons BY-NC-SA 3.0 FR.</span>
+            <div class="ressource-actions">
+              <a href="ressources/livre-analyse-1.pdf">Ouvrir en PDF</a>
+              <a class="telecharger" href="ressources/livre-analyse-1.pdf" download>Télécharger</a>
+            </div>
+          </li>
+          <li class="ressource">
+            <span class="nom">Algèbre — cours de mathématiques, première année</span>
+            <span class="licence">Exo7. Creative Commons BY-NC-SA 3.0 FR.</span>
+            <div class="ressource-actions">
+              <a href="ressources/livre-algebre-1.pdf">Ouvrir en PDF</a>
+              <a class="telecharger" href="ressources/livre-algebre-1.pdf" download>Télécharger</a>
+            </div>
+          </li>
+          <li class="ressource">
+            <span class="nom">Algorithmes — cours de mathématiques, première année</span>
+            <span class="licence">Exo7. Creative Commons BY-NC-SA 3.0 FR.</span>
+            <div class="ressource-actions">
+              <a href="ressources/livre-algorithmes.pdf">Ouvrir en PDF</a>
+              <a class="telecharger" href="ressources/livre-algorithmes.pdf" download>Télécharger</a>
+            </div>
+          </li>
+          <li class="ressource">
+            <span class="nom">Géométrie — cours de mathématiques, première et deuxième année</span>
+            <span class="licence">Exo7. Creative Commons BY-NC-SA 3.0 FR.</span>
+            <div class="ressource-actions">
+              <a href="ressources/livre-geometrie.pdf">Ouvrir en PDF</a>
+              <a class="telecharger" href="ressources/livre-geometrie.pdf" download>Télécharger</a>
+            </div>
+          </li>
+          <li class="ressource">
+            <a class="nom" href="https://www.ceremade.dauphine.fr/~gontier/Publications/CalculDiff_Optimisation.pdf">Calcul différentiel et optimisation</a>
+            <span class="licence">David Gontier et Isabelle Catto. Creative Commons BY-NC-SA 4.0.</span>
+            <span class="detail">ceremade.dauphine.fr</span>
+          </li>
+          <li class="ressource">
+            <span class="nom">Calculus, volume 1</span>
+            <span class="licence">OpenStax. Creative Commons BY-NC-SA 4.0.</span>
+            <div class="ressource-actions">
+              <a href="ressources/openstax-calculus-1.pdf">Ouvrir en PDF</a>
+              <a class="telecharger" href="ressources/openstax-calculus-1.pdf" download>Télécharger</a>
+            </div>
+          </li>
+          <li class="ressource">
+            <span class="nom">Calculus, volume 2</span>
+            <span class="licence">OpenStax. Creative Commons BY-NC-SA 4.0.</span>
+            <div class="ressource-actions">
+              <a href="ressources/openstax-calculus-2.pdf">Ouvrir en PDF</a>
+              <a class="telecharger" href="ressources/openstax-calculus-2.pdf" download>Télécharger</a>
+            </div>
+          </li>
+          <li class="ressource">
+            <span class="nom">Calculus, volume 3</span>
+            <span class="licence">OpenStax. Creative Commons BY-NC-SA 4.0.</span>
+            <div class="ressource-actions">
+              <a href="ressources/openstax-calculus-3.pdf">Ouvrir en PDF</a>
+              <a class="telecharger" href="ressources/openstax-calculus-3.pdf" download>Télécharger</a>
+            </div>
+          </li>
+          <li class="ressource">
+            <span class="nom">Mathematics for Computer Science</span>
+            <span class="licence">Eric Lehman, F. Thomson Leighton et Albert R. Meyer. Creative Commons BY-SA 3.0.</span>
+            <div class="ressource-actions">
+              <a href="ressources/mathematics-for-computer-science.pdf">Ouvrir en PDF</a>
+              <a class="telecharger" href="ressources/mathematics-for-computer-science.pdf" download>Télécharger</a>
+            </div>
+          </li>
+          <li class="ressource">
+            <a class="nom" href="https://letendre.perso.math.cnrs.fr/enseignement.html">Notes de Thomas Letendre</a>
+            <span class="licence">L1 à M2. Creative Commons BY-NC-SA 4.0.</span>
+            <span class="detail">letendre.perso.math.cnrs.fr</span>
+          </li>
+      </ul>
+        </div>
+      </div>
+
+      <div class="tiroir-niveau">
+        <button type="button" class="tiroir-titre" aria-expanded="false" aria-controls="maths-cpge"><span>CPGE</span></button>
+        <div id="maths-cpge" class="tiroir tiroir-ressources" hidden>
+          <ul class="liste-ressources">
+          <li class="ressource">
+            <span class="nom">Mathématiques en MPSI — problèmes basiques</span>
+            <span class="licence">Rémy Nicolai. Creative Commons BY-SA.</span>
+            <div class="ressource-actions">
+              <a href="ressources/mathematiques_en_mpsi_problemes_basiques.pdf">Ouvrir en PDF</a>
+              <a class="telecharger" href="ressources/mathematiques_en_mpsi_problemes_basiques.pdf" download>Télécharger</a>
+            </div>
+          </li>
+          <li class="ressource">
+            <span class="nom">Colles de mathématiques en MPSI et MP*</span>
+            <span class="licence">Gaëtan Bisson. Creative Commons BY-SA 4.0.</span>
+            <div class="ressource-actions">
+              <a href="ressources/colles-bisson-mpsi.pdf">Ouvrir en PDF</a>
+              <a class="telecharger" href="ressources/colles-bisson-mpsi.pdf" download>Télécharger</a>
+            </div>
+          </li>
+          <li class="ressource">
+            <a class="nom" href="https://www.rogermansuy.fr/pdf/MPSI2019.pdf">Mathématiques MPSI</a>
+            <span class="licence">Roger Mansuy. Libre accès sur le site de l’auteur.</span>
+            <span class="detail">rogermansuy.fr</span>
+          </li>
+          <li class="ressource">
+            <a class="nom" href="https://www.ayoub-et-les-maths.com/wp-content/uploads/2025/08/Vers_le_superieur_MPSI.pdf">Vers le supérieur — MPSI-MP2I</a>
+            <span class="licence">Ayoub Hajlaoui. Accès gratuit, tous droits réservés.</span>
+            <span class="detail">ayoub-et-les-maths.com</span>
+          </li>
+          <li class="ressource">
+            <a class="nom" href="https://www.ayoub-et-les-maths.com/wp-content/uploads/2025/08/Vers_le_superieur_PCSI.pdf">Vers le supérieur — PCSI</a>
+            <span class="licence">Ayoub Hajlaoui. Accès gratuit, tous droits réservés.</span>
+            <span class="detail">ayoub-et-les-maths.com</span>
+          </li>
+          <li class="ressource">
+            <a class="nom" href="https://www.ayoub-et-les-maths.com/wp-content/uploads/2025/08/Vers_le_superieur_BCPST.pdf">Vers le supérieur — BCPST</a>
+            <span class="licence">Ayoub Hajlaoui. Accès gratuit, tous droits réservés.</span>
+            <span class="detail">ayoub-et-les-maths.com</span>
+          </li>
+          <li class="ressource">
+            <a class="nom" href="https://www.ayoub-et-les-maths.com/wp-content/uploads/2025/07/Vers_le_superieur_ECG.pdf">Vers le supérieur — ECG</a>
+            <span class="licence">Ayoub Hajlaoui. Accès gratuit, tous droits réservés.</span>
+            <span class="detail">ayoub-et-les-maths.com</span>
+          </li>
+      </ul>
+        </div>
+      </div>
+
+      <div class="tiroir-niveau">
+        <button type="button" class="tiroir-titre" aria-expanded="false" aria-controls="maths-olympiades"><span>Olympiades</span></button>
+        <div id="maths-olympiades" class="tiroir tiroir-ressources" hidden>
+          <ul class="liste-ressources">
+          <li class="ressource">
+            <a class="nom" href="https://igor-kortchemski.perso.math.cnrs.fr/olympiades/interventions/polynomes.pdf">Polynômes à une variable</a>
+            <span class="licence">Igor Kortchemski. Cours publié sur sa page.</span>
+            <span class="detail">igor-kortchemski.perso.math.cnrs.fr</span>
+          </li>
+      </ul>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="groupe-ressources" id="groupe-info" data-groupe="info" hidden>
+      <h2>Informatique</h2>
+      <div class="tiroir-niveau">
+        <button type="button" class="tiroir-titre" aria-expanded="false" aria-controls="info-licence"><span>Licence</span></button>
+        <div id="info-licence" class="tiroir tiroir-ressources" hidden>
+          <ul class="liste-ressources">
+          <li class="ressource">
+            <a class="nom" href="https://hal.science/hal-04131704">Informatique — support de première année de licence</a>
+            <span class="licence">Philippe Marquet et Maude Pupin, Université de Lille. Creative Commons BY 4.0.</span>
+            <span class="detail">hal.science</span>
+          </li>
+          <li class="ressource">
+            <span class="nom">Introduction à l’informatique</span>
+            <span class="licence">Benjamin Monmege. Creative Commons BY-NC-SA.</span>
+            <div class="ressource-actions">
+              <a href="ressources/introduction-informatique-monmege.pdf">Ouvrir en PDF</a>
+              <a class="telecharger" href="ressources/introduction-informatique-monmege.pdf" download>Télécharger</a>
+            </div>
+          </li>
+          <li class="ressource">
+            <span class="nom">Think Python</span>
+            <span class="licence">Allen Downey. Creative Commons BY-NC 3.0.</span>
+            <div class="ressource-actions">
+              <a href="ressources/think-python.pdf">Ouvrir en PDF</a>
+              <a class="telecharger" href="ressources/think-python.pdf" download>Télécharger</a>
+            </div>
+          </li>
+          <li class="ressource">
+            <span class="nom">Techniques algorithmiques et programmation</span>
+            <span class="licence">Cyril Gavoille. Creative Commons BY-NC-SA 4.0.</span>
+            <div class="ressource-actions">
+              <a href="ressources/techniques-algorithmiques-gavoille.pdf">Ouvrir en PDF</a>
+              <a class="telecharger" href="ressources/techniques-algorithmiques-gavoille.pdf" download>Télécharger</a>
+            </div>
+          </li>
+          <li class="ressource">
+            <span class="nom">Algorithms</span>
+            <span class="licence">Jeff Erickson. Creative Commons BY 4.0.</span>
+            <div class="ressource-actions">
+              <a href="ressources/algorithms-erickson.pdf">Ouvrir en PDF</a>
+              <a class="telecharger" href="ressources/algorithms-erickson.pdf" download>Télécharger</a>
+            </div>
+          </li>
+      </ul>
+        </div>
+      </div>
+
+      <div class="tiroir-niveau">
+        <button type="button" class="tiroir-titre" aria-expanded="false" aria-controls="info-cpge"><span>CPGE</span></button>
+        <div id="info-cpge" class="tiroir tiroir-ressources" hidden>
+          <ul class="liste-ressources">
+          <li class="ressource">
+            <span class="nom">Cours d’informatique MPI</span>
+            <span class="licence">Anne-Elisabeth Falq et Matthieu Journault. Creative Commons BY-SA 4.0.</span>
+            <div class="ressource-actions">
+              <a href="ressources/informatique-mpi.pdf">Ouvrir en PDF</a>
+              <a class="telecharger" href="ressources/informatique-mpi.pdf" download>Télécharger</a>
+            </div>
+          </li>
+      </ul>
+        </div>
+      </div>
+
+      <div class="tiroir-niveau">
+        <button type="button" class="tiroir-titre" aria-expanded="false" aria-controls="info-outils"><span>Outils</span></button>
+        <div id="info-outils" class="tiroir tiroir-ressources" hidden>
+          <ul class="liste-ressources">
+          <li class="ressource">
+            <span class="nom">Tout ce que vous avez toujours voulu savoir sur LaTeX sans jamais oser le demander</span>
+            <span class="licence">Vincent Lozano. Licence Art Libre.</span>
+            <div class="ressource-actions">
+              <a href="ressources/Latex.pdf">Ouvrir en PDF</a>
+              <a class="telecharger" href="ressources/Latex.pdf" download>Télécharger</a>
+            </div>
+          </li>
+      </ul>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="groupe-ressources" id="groupe-physique" data-groupe="physique" hidden>
+      <h2>Physique</h2>
+      <div class="tiroir-niveau">
+        <button type="button" class="tiroir-titre" aria-expanded="false" aria-controls="physique-licence"><span>Licence</span></button>
+        <div id="physique-licence" class="tiroir tiroir-ressources" hidden>
+          <ul class="liste-ressources">
+          <li class="ressource">
+            <span class="nom">University Physics, volume 1</span>
+            <span class="licence">OpenStax. Creative Commons, voir la licence indiquée dans le PDF.</span>
+            <div class="ressource-actions">
+              <a href="ressources/openstax-university-physics-1.pdf">Ouvrir en PDF</a>
+              <a class="telecharger" href="ressources/openstax-university-physics-1.pdf" download>Télécharger</a>
+            </div>
+          </li>
+          <li class="ressource">
+            <span class="nom">University Physics, volume 2</span>
+            <span class="licence">OpenStax. Creative Commons, voir la licence indiquée dans le PDF.</span>
+            <div class="ressource-actions">
+              <a href="ressources/openstax-university-physics-2.pdf">Ouvrir en PDF</a>
+              <a class="telecharger" href="ressources/openstax-university-physics-2.pdf" download>Télécharger</a>
+            </div>
+          </li>
+          <li class="ressource">
+            <span class="nom">University Physics, volume 3</span>
+            <span class="licence">OpenStax. Creative Commons, voir la licence indiquée dans le PDF.</span>
+            <div class="ressource-actions">
+              <a href="ressources/openstax-university-physics-3.pdf">Ouvrir en PDF</a>
+              <a class="telecharger" href="ressources/openstax-university-physics-3.pdf" download>Télécharger</a>
+            </div>
+          </li>
+          <li class="ressource">
+            <a class="nom" href="https://femto-physique.fr/mecanique/pdf/book_meca.pdf">Mécanique classique</a>
+            <span class="licence">Jimmy Roussel. Creative Commons BY-NC 4.0.</span>
+            <span class="detail">femto-physique.fr</span>
+          </li>
+          <li class="ressource">
+            <a class="nom" href="https://femto-physique.fr/electrocinetique/pdf/cours-electrocinetique.pdf">Électrocinétique</a>
+            <span class="licence">Jimmy Roussel. Creative Commons BY-NC 4.0.</span>
+            <span class="detail">femto-physique.fr</span>
+          </li>
+          <li class="ressource">
+            <a class="nom" href="https://femto-physique.fr/thermodynamique/pdf/book-thermo.pdf">Thermodynamique classique</a>
+            <span class="licence">Jimmy Roussel. Creative Commons BY-NC 4.0.</span>
+            <span class="detail">femto-physique.fr</span>
+          </li>
+          <li class="ressource">
+            <a class="nom" href="https://femto-physique.fr/optique/pdf/book-optgeo.pdf">Optique géométrique</a>
+            <span class="licence">Jimmy Roussel. Creative Commons BY-NC 4.0.</span>
+            <span class="detail">femto-physique.fr</span>
+          </li>
+          <li class="ressource">
+            <a class="nom" href="https://femto-physique.fr/optique/pdf/book-optond.pdf">Optique ondulatoire</a>
+            <span class="licence">Jimmy Roussel. Creative Commons BY-NC 4.0.</span>
+            <span class="detail">femto-physique.fr</span>
+          </li>
+          <li class="ressource">
+            <a class="nom" href="https://femto-physique.fr/mecanique_des_fluides/pdf/book_mecaflu.pdf">Mécanique des fluides</a>
+            <span class="licence">Jimmy Roussel. Creative Commons BY-NC 4.0.</span>
+            <span class="detail">femto-physique.fr</span>
+          </li>
+          <li class="ressource">
+            <a class="nom" href="https://femto-physique.fr/electromagnetisme/pdf/cours-emag-part1.pdf">Électromagnétisme, partie I</a>
+            <span class="licence">Jimmy Roussel. Creative Commons BY-NC 4.0.</span>
+            <span class="detail">femto-physique.fr</span>
+          </li>
+          <li class="ressource">
+            <a class="nom" href="https://femto-physique.fr/electromagnetisme/pdf/cours-emag-part2.pdf">Électromagnétisme, partie II</a>
+            <span class="licence">Jimmy Roussel. Creative Commons BY-NC 4.0.</span>
+            <span class="detail">femto-physique.fr</span>
+          </li>
+          <li class="ressource">
+            <a class="nom" href="https://femto-physique.fr/physique_statistique/pdf/book-phystat.pdf">Introduction à la physique statistique</a>
+            <span class="licence">Jimmy Roussel. Creative Commons BY-NC 4.0.</span>
+            <span class="detail">femto-physique.fr</span>
+          </li>
+          <li class="ressource">
+            <a class="nom" href="https://femto-physique.fr/omp/pdf/book-OMP.pdf">Outils et méthodes pour la physique</a>
+            <span class="licence">Jimmy Roussel. Creative Commons BY-NC 4.0.</span>
+            <span class="detail">femto-physique.fr</span>
+          </li>
+          <li class="ressource">
+            <a class="nom" href="https://femto-physique.fr/analyse-numerique/pdf/book-analyse-numerique.pdf">Introduction à l’analyse numérique</a>
+            <span class="licence">Jimmy Roussel. Creative Commons BY-NC 3.0.</span>
+            <span class="detail">femto-physique.fr</span>
+          </li>
+      </ul>
+        </div>
+      </div>
+
+      <div class="tiroir-niveau">
+        <button type="button" class="tiroir-titre" aria-expanded="false" aria-controls="physique-cpge"><span>CPGE</span></button>
+        <div id="physique-cpge" class="tiroir tiroir-ressources" hidden>
+          <ul class="liste-ressources">
+          <li class="ressource">
+            <span class="nom">Physique, première et deuxième année MP</span>
+            <span class="licence">Vincent Démery. Creative Commons BY-SA.</span>
+            <div class="ressource-actions">
+              <a href="ressources/physique-prepa-mp.pdf">Ouvrir en PDF</a>
+              <a class="telecharger" href="ressources/physique-prepa-mp.pdf" download>Télécharger</a>
+            </div>
+          </li>
+          <li class="ressource">
+            <span class="nom">Physique, première et deuxième année PC</span>
+            <span class="licence">Vincent Démery. Creative Commons BY-SA.</span>
+            <div class="ressource-actions">
+              <a href="ressources/physique-prepa-pc.pdf">Ouvrir en PDF</a>
+              <a class="telecharger" href="ressources/physique-prepa-pc.pdf" download>Télécharger</a>
+            </div>
+          </li>
+          <li class="ressource">
+            <span class="nom">Physique, première et deuxième année PSI</span>
+            <span class="licence">Vincent Démery. Creative Commons BY-SA.</span>
+            <div class="ressource-actions">
+              <a href="ressources/physique-prepa-psi.pdf">Ouvrir en PDF</a>
+              <a class="telecharger" href="ressources/physique-prepa-psi.pdf" download>Télécharger</a>
+            </div>
+          </li>
+      </ul>
+        </div>
+      </div>
+
+      <div class="tiroir-niveau">
+        <button type="button" class="tiroir-titre" aria-expanded="false" aria-controls="physique-master"><span>Master</span></button>
+        <div id="physique-master" class="tiroir tiroir-ressources" hidden>
+          <ul class="liste-ressources">
+          <li class="ressource">
+            <span class="nom">Electromagnetism</span>
+            <span class="licence">David Tong. Copie autorisée avec attribution, sans modification ni profit.</span>
+            <div class="ressource-actions">
+              <a href="ressources/tong-electromagnetisme.pdf">Ouvrir en PDF</a>
+              <a class="telecharger" href="ressources/tong-electromagnetisme.pdf" download>Télécharger</a>
+            </div>
+          </li>
+          <li class="ressource">
+            <span class="nom">Statistical Physics</span>
+            <span class="licence">David Tong. Copie autorisée avec attribution, sans modification ni profit.</span>
+            <div class="ressource-actions">
+              <a href="ressources/tong-physique-statistique.pdf">Ouvrir en PDF</a>
+              <a class="telecharger" href="ressources/tong-physique-statistique.pdf" download>Télécharger</a>
+            </div>
+          </li>
+          <li class="ressource">
+            <span class="nom">Quantum Field Theory</span>
+            <span class="licence">David Tong. Copie autorisée avec attribution, sans modification ni profit.</span>
+            <div class="ressource-actions">
+              <a href="ressources/tong-theorie-quantique-des-champs.pdf">Ouvrir en PDF</a>
+              <a class="telecharger" href="ressources/tong-theorie-quantique-des-champs.pdf" download>Télécharger</a>
+            </div>
+          </li>
+      </ul>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="groupe-ressources" id="groupe-sites" data-groupe="sites" hidden>
+      <h2>Sites</h2>
+      <ul class="liste-ressources">
+        <li class="ressource">
+          <a class="nom" href="https://femto-physique.fr/">Femto-physique</a>
+          <span class="detail">Cours de physique de Jimmy Roussel — femto-physique.fr</span>
+        </li>
+        <li class="ressource">
+          <a class="nom" href="https://exo7.emath.fr">Exo7</a>
+          <span class="detail">Mathématiques L1 et L2 — exo7.emath.fr</span>
+        </li>
+        <li class="ressource">
+          <a class="nom" href="https://bourrigan.fr/hx1.html">Bourrigan — PCSI</a>
+          <span class="detail">Feuilles de TD et devoirs — bourrigan.fr</span>
+        </li>
+        <li class="ressource">
+          <a class="nom" href="https://www.mp2i-champo.fr/">MP2I Champollion</a>
+          <span class="detail">Cours, exercices et devoirs de mathématiques en MP2I — mp2i-champo.fr</span>
+        </li>
+        <li class="ressource">
+          <a class="nom" href="https://www.mathoutils.fr/">Mathoutils</a>
+          <span class="detail">Mathématiques pour le lycée — mathoutils.fr</span>
+        </li>
+        <li class="ressource">
+          <a class="nom" href="https://mickaelprost.fr/">Mickaël Prost</a>
+          <span class="detail">mickaelprost.fr</span>
+        </li>
+        <li class="ressource">
+          <a class="nom" href="http://alain.troesch.free.fr/">Alain Troesch</a>
+          <p class="conseil">Je vous conseille l’excellent site d’Alain Troesch.</p>
+          <span class="detail">alain.troesch.free.fr</span>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="pied-libre">
+    <p>Ces ressources sont toutes libres de droits.</p>
+  </footer>
+
+  <script src="js/site.js?v=14"></script>
+  <script src="js/particules.js?v=14"></script>
+</body>
+</html>

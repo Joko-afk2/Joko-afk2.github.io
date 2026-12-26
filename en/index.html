@@ -4,12 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Joko</title>
+  <script src="../js/theme.js?v=14"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/style.css?v=14">
+  <style>
+    #particules { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+    .particles-canvas { display: block; width: 100%; height: 100%; }
+    main, .pied-libre { position: relative; z-index: 1; }
+  </style>
 </head>
 <body>
+  <div id="particules" class="particles-container" aria-hidden="true">
+    <canvas class="particles-canvas"></canvas>
+  </div>
+
   <div class="coin">
     <a class="langue" href="../index.html" hreflang="fr" lang="fr">fr</a>
     <span class="langue est-active" lang="en">en</span>
@@ -20,26 +30,28 @@
   </div>
 
   <nav id="menu" class="menu" hidden aria-label="Sections">
-    <div class="menu-vue" data-vue="choix">
-      <a href="#liens">Links</a>
-      <a href="#papiers">Papers</a>
-      <button type="button" class="menu-entree" data-ouvre="galerie">Image gallery</button>
-      <button type="button" class="menu-entree" data-ouvre="ressources">Resources</button>
-    </div>
-    <div class="menu-vue" data-vue="galerie" hidden>
-      <button type="button" class="retour" data-ouvre="choix">Back</button>
-      <p class="menu-titre">Image gallery</p>
-      <div class="galerie">
-        <p class="vide">Images I find beautiful will be here.</p>
+    <a href="index.html">Home</a>
+    <a href="https://github.com/Joko-afk2">GitHub</a>
+    <a href="projets.html">Projects</a>
+    <a href="papiers.html">Papers</a>
+    <a href="oeil.html">The Eye</a>
+    <a href="ressources.html">Library of Babel</a>
+    <div class="theme" role="group" aria-label="Display">
+      <p class="menu-titre">Display</p>
+      <div class="theme-choix">
+        <button type="button" data-mode="jour" aria-pressed="false">Day</button>
+        <button type="button" data-mode="nuit" aria-pressed="false">Night</button>
+        <button type="button" data-mode="appareil" aria-pressed="false">Device</button>
       </div>
     </div>
-    <div class="menu-vue" data-vue="ressources" hidden>
-      <button type="button" class="retour" data-ouvre="choix">Back</button>
-      <p class="menu-titre">Resources</p>
-      <ul class="ressources">
-        <li class="vide">Resources will be here.</li>
-      </ul>
+    <div class="theme" role="group" aria-label="Background">
+      <p class="menu-titre">Background</p>
+      <button type="button" class="interrupteur est-on" id="scene-switch" aria-pressed="true">
+        <span class="interrupteur-piste" aria-hidden="true"><span class="interrupteur-pouce"></span></span>
+        <span class="interrupteur-texte">On</span>
+      </button>
     </div>
+    <p class="credit-fond">Background: <a href="https://reactbits.dev/c/backgrounds/particles">reactbits.dev/c/backgrounds/particles</a></p>
   </nav>
 
   <main>
@@ -56,74 +68,12 @@
     </div>
 
     <div class="rangees">
-    <section id="liens" class="bloc">
-      <button type="button" class="tiroir-titre" aria-expanded="false" aria-controls="tiroir-liens"><span>Links</span></button>
-      <div id="tiroir-liens" class="tiroir" hidden>
-        <a class="carte" href="https://github.com/Joko-afk2">
-          <span class="nom">GitHub</span>
-          <span class="detail">github.com/Joko-afk2</span>
-        </a>
-        <a class="carte" href="https://folivum.com">
-          <span class="nom">Folivum</span>
-          <span class="detail">folivum.com — a mobile host for papers</span>
-        </a>
-        <a class="carte" href="https://neon-afk2.vercel.app/">
-          <span class="nom">Neon</span>
-          <span class="detail">neon-afk2.vercel.app</span>
-        </a>
-        <a class="carte" href="https://yobi-chatbot.onrender.com/">
-          <span class="nom">Yobi</span>
-          <span class="detail">An online chatbot project</span>
-        </a>
-      </div>
-    </section>
-
-    <section id="papiers" class="bloc">
-      <button type="button" class="tiroir-titre" aria-expanded="false" aria-controls="tiroir-papiers"><span>Papers</span></button>
-      <div id="tiroir-papiers" class="tiroir" hidden>
-        <div class="carte carte-papier">
-          <div class="papier-ligne">
-            <span class="nom nom-papier">"Comment la monnaie est-elle créée ?" <span class="mention">text in French</span></span>
-            <button type="button" class="points" aria-expanded="false" aria-controls="formats-monnaie">
-              <span class="sr">Formats</span>
-              <span aria-hidden="true">···</span>
-            </button>
-          </div>
-          <div id="formats-monnaie" class="formats" hidden>
-            <div class="format">
-              <a href="../papiers/dou-vient-la-monnaie.pdf">Open as PDF</a>
-              <a class="telecharger" href="../papiers/dou-vient-la-monnaie.pdf" download>Download</a>
-            </div>
-            <div class="format">
-              <a href="../papiers/dou-vient-la-monnaie.tex">Open as TeX</a>
-              <a class="telecharger" href="../papiers/dou-vient-la-monnaie.tex" download>Download</a>
-            </div>
-          </div>
-        </div>
-        <div class="carte carte-papier">
-          <div class="papier-ligne">
-            <span class="nom nom-papier">"Comment un seul neurone est suffisant pour changer la personnalité d'un modèle de langage ?" <span class="mention">text in French</span></span>
-            <button type="button" class="points" aria-expanded="false" aria-controls="formats-neurone">
-              <span class="sr">Formats</span>
-              <span aria-hidden="true">···</span>
-            </button>
-          </div>
-          <div id="formats-neurone" class="formats" hidden>
-            <div class="format">
-              <a href="../papiers/un-seul-neurone.pdf">Open as PDF</a>
-              <a class="telecharger" href="../papiers/un-seul-neurone.pdf" download>Download</a>
-            </div>
-            <div class="format">
-              <a href="../papiers/un-seul-neurone.tex">Open as TeX</a>
-              <a class="telecharger" href="../papiers/un-seul-neurone.tex" download>Download</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+      <a class="tiroir-titre" href="projets.html"><span>Projects</span></a>
+      <a class="tiroir-titre" href="papiers.html"><span>Papers</span></a>
     </div>
   </main>
 
-  <script src="../js/site.js"></script>
+  <script src="../js/site.js?v=14"></script>
+  <script src="../js/particules.js?v=14"></script>
 </body>
 </html>
